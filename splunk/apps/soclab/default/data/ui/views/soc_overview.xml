@@ -16,8 +16,9 @@
     <panel><single><title>Successful SSH logins</title>
       <search><query>index=linux sourcetype=linux_secure "Accepted password" | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
     </single></panel>
-    <panel><single><title>Unique attacking IPs (5+ failures)</title>
-      <search><query>index=linux sourcetype=linux_secure "Failed password" | stats count BY src_ip | where count&gt;=5 | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+    <panel><single><title>Brute-force source IPs (5+ failures in 5 min)</title>
+      <!-- Same logic as detection L1: count failures per IP in 5-minute buckets, so an admin with a few typos spread over the day is not counted -->
+      <search><query>index=linux sourcetype=linux_secure "Failed password" | bin _time span=5m | stats count BY _time src_ip | where count&gt;=5 | stats dc(src_ip) AS count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
       <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xdc4e41"]</option><option name="rangeValues">[0]</option><option name="useColors">1</option>
     </single></panel>
     <panel><single><title>New local accounts</title>
