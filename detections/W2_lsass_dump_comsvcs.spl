@@ -1,0 +1,4 @@
+```W2 | LSASS dump via comsvcs.dll MiniDump (LOLBin) | Sysmon EID 1 / PowerShell | MITRE T1003.001 | Severity: CRITICAL```
+index=windows (EventID=1 OR EventID=4104 OR EventID=4103 OR EventID=800) comsvcs* MiniDump*
+| eval cmd=coalesce(CommandLine, ScriptBlockText, Payload, Message)
+| table _time host Channel EventID User Image ParentImage cmd

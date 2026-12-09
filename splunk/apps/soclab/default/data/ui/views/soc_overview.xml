@@ -1,0 +1,72 @@
+<form version="1.1" theme="dark">
+  <label>SOC Overview - Home Lab</label>
+  <description>Linux SSH activity (live, via Universal Forwarder) and Windows Sysmon attack telemetry (OTRF datasets)</description>
+  <fieldset submitButton="false">
+    <input type="time" token="t">
+      <label>Linux time range</label>
+      <default><earliest>-24h@h</earliest><latest>now</latest></default>
+    </input>
+  </fieldset>
+
+  <row>
+    <panel><single><title>Failed SSH logins</title>
+      <search><query>index=linux sourcetype=linux_secure "Failed password" | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xf8be34","0xdc4e41"]</option><option name="rangeValues">[0,20]</option><option name="useColors">1</option>
+    </single></panel>
+    <panel><single><title>Successful SSH logins</title>
+      <search><query>index=linux sourcetype=linux_secure "Accepted password" | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+    </single></panel>
+    <panel><single><title>Unique attacking IPs (5+ failures)</title>
+      <search><query>index=linux sourcetype=linux_secure "Failed password" | stats count BY src_ip | where count&gt;=5 | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xdc4e41"]</option><option name="rangeValues">[0]</option><option name="useColors">1</option>
+    </single></panel>
+    <panel><single><title>New local accounts</title>
+      <search><query>index=linux sourcetype=linux_secure process=useradd "new user" | stats count</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+      <option name="colorMode">block</option><option name="rangeColors">["0x53a051","0xdc4e41"]</option><option name="rangeValues">[0]</option><option name="useColors">1</option>
+    </single></panel>
+  </row>
+
+  <row>
+    <panel><chart><title>SSH authentication over time</title>
+      <search><query>index=linux sourcetype=linux_secure ("Failed password" OR "Accepted password" OR "Invalid user") | eval result=case(searchmatch("Accepted"),"success",searchmatch("Invalid user"),"invalid user",true(),"failed") | timechart span=1m count BY result</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+      <option name="charting.chart">column</option><option name="charting.chart.stackMode">stacked</option>
+      <option name="charting.fieldColors">{"failed":0xDC4E41,"success":0x53A051,"invalid user":0xF8BE34}</option>
+    </chart></panel>
+    <panel><table><title>Top source IPs</title>
+      <search><query>index=linux sourcetype=linux_secure src_ip=* | stats count(eval(action="failure")) AS failures count(eval(action="success")) AS successes dc(user) AS users values(user) AS user_list BY src_ip | sort - failures</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+    </table></panel>
+  </row>
+
+  <row>
+    <panel><table><title>ALERT: Successful login after brute force (L2)</title>
+      <search><query>| savedsearch "SOC - L2 - Successful login after brute force"</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+    </table></panel>
+    <panel><table><title>Account creation / privilege changes (L4)</title>
+      <search><query>| savedsearch "SOC - L4 - Local account created or added to sudo group"</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+    </table></panel>
+  </row>
+
+  <row>
+    <panel><table><title>Suspicious commands in SSH sessions (L5)</title>
+      <search><query>| savedsearch "SOC - L5 - Suspicious commands in SSH sessions"</query><earliest>$t.earliest$</earliest><latest>$t.latest$</latest></search>
+      <option name="count">15</option>
+    </table></panel>
+  </row>
+
+  <row>
+    <panel><chart><title>Windows: events by Sysmon Event ID (all time)</title>
+      <search><query>index=windows Channel="Microsoft-Windows-Sysmon/Operational" | eval event=EventID." - ".case(EventID=1,"Process create",EventID=3,"Network connect",EventID=7,"Image load",EventID=8,"CreateRemoteThread",EventID=10,"Process access",EventID=11,"File create",EventID=12,"Registry create/delete",EventID=13,"Registry set",true(),"Other") | stats count BY event | sort - count</query><earliest>0</earliest><latest>now</latest></search>
+      <option name="charting.chart">bar</option>
+    </chart></panel>
+    <panel><table><title>Windows: LSASS access - credential dumping (W1)</title>
+      <search><query>| savedsearch "SOC - W1 - Process accessing LSASS memory (Mimikatz-style)"</query></search>
+    </table></panel>
+  </row>
+
+  <row>
+    <panel><table><title>Windows: LOLBin execution (W4)</title>
+      <search><query>| savedsearch "SOC - W4 - LOLBin abuse: bitsadmin / mshta / regsvr32 / certutil / rundll32"</query></search>
+      <option name="count">10</option>
+    </table></panel>
+  </row>
+</form>

@@ -1,0 +1,103 @@
+# Home SOC Lab - Splunk SIEM + Linux endpoint + attacker + Windows Sysmon datasets
+# Network: 172.28.0.0/24
+#   .10 splunk        SIEM (Splunk Enterprise, free license)
+#   .20 web-srv-01    Linux victim server (sshd + rsyslog)
+#   .21 uf-web-srv-01 Splunk Universal Forwarder for the Linux server
+#   .30 admin-ws      Legitimate admin workstation (benign activity)
+#   .66 attacker      Red-team box (nmap, hydra, ssh)
+
+name: soclab
+
+services:
+  splunk:
+    image: splunk/splunk:10.6.2.5   # pinned: the version this lab was built and tested with
+    container_name: splunk
+    hostname: splunk
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+      SPLUNK_HOME_OWNERSHIP_ENFORCEMENT: "false"   # do not chown the bind-mounted app dirs to the in-container splunk user
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD}
+      SPLUNK_HOSTNAME: splunk
+      TZ: UTC
+    ports:
+      - "8000:8000"   # Web UI
+    volumes:
+      - ./splunk/apps/soclab:/opt/splunk/etc/apps/soclab
+      - ./data/windows:/data/windows:ro
+      - splunk-var:/opt/splunk/var
+    networks:
+      soc:
+        ipv4_address: 172.28.0.10
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sk https://localhost:8089 >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+
+  web-srv-01:
+    build: ./endpoint
+    container_name: web-srv-01
+    hostname: web-srv-01
+    environment:
+      TZ: UTC
+    volumes:
+      - endpoint-logs:/var/log/endpoint
+    networks:
+      soc:
+        ipv4_address: 172.28.0.20
+
+  uf-web-srv-01:
+    image: splunk/universalforwarder:10.6.2.5   # keep in step with the indexer version
+    container_name: uf-web-srv-01
+    hostname: web-srv-01
+    environment:
+      SPLUNK_START_ARGS: --accept-license
+      SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
+      SPLUNK_HOME_OWNERSHIP_ENFORCEMENT: "false"   # do not chown the bind-mounted app dirs to the in-container splunk user
+      SPLUNK_PASSWORD: ${SPLUNK_PASSWORD}
+      TZ: UTC
+    volumes:
+      - ./forwarder/apps/soclab_fwd:/opt/splunkforwarder/etc/apps/soclab_fwd
+      - endpoint-logs:/var/log/endpoint:ro
+    depends_on:
+      splunk:
+        condition: service_healthy
+    networks:
+      soc:
+        ipv4_address: 172.28.0.21
+
+  admin-ws:
+    build: ./attacker
+    container_name: admin-ws
+    hostname: admin-ws
+    command: ["/scenarios/00_normal_activity.sh", "loop"]
+    volumes:
+      - ./attacker/scenarios:/scenarios:ro
+    depends_on: [web-srv-01]
+    networks:
+      soc:
+        ipv4_address: 172.28.0.30
+
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    hostname: kali
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./attacker/scenarios:/scenarios:ro
+      - ./attacker/wordlists:/wordlists:ro
+    depends_on: [web-srv-01]
+    networks:
+      soc:
+        ipv4_address: 172.28.0.66
+
+networks:
+  soc:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  splunk-var:
+  endpoint-logs:

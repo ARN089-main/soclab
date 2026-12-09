@@ -1,0 +1,10 @@
+# Secrets: copy .env.example to .env and set your own password
+.env
+
+# Downloaded Windows datasets (re-download with `make windows-data`).
+# Leading slash: only the top-level data/ folder, not splunk/apps/soclab/default/data/ (the dashboard).
+/data/
+*.zip
+
+# Personal interview study notes
+docs/interview-prep.md

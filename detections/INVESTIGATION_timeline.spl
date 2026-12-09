@@ -1,0 +1,14 @@
+```Investigation timeline for one attacker IP on Linux. Replace 172.28.0.66 with the IP under investigation.```
+index=linux ("172.28.0.66" OR sourcetype=linux:bash_audit OR process=useradd OR process=usermod OR process=chpasswd OR (process=sudo COMMAND=*))
+| eval event=case(
+    sourcetype="linux:bash_audit", "CMD  [".user."] ".command,
+    searchmatch("Accepted"),       "AUTH success ".user,
+    searchmatch("Failed password"),"AUTH failure ".user,
+    searchmatch("Invalid user"),   "AUTH invalid user ".invalid_user,
+    isnotnull(new_user),           "ACCOUNT created ".new_user,
+    isnotnull(group),              "ACCOUNT ".mod_user." added to ".group,
+    isnotnull(sudo_command),       "SUDO [".sudo_user."] ".sudo_command,
+    true(),                        substr(_raw, 1, 160))
+| stats count earliest(_time) AS first_seen BY event
+| sort first_seen
+| eval first_seen=strftime(first_seen,"%F %T")

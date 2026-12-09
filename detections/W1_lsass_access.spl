@@ -1,0 +1,5 @@
+```W1 | Process accessing LSASS memory (Mimikatz-style) | Sysmon EID 10 | MITRE T1003.001 | Severity: CRITICAL```
+index=windows Channel="Microsoft-Windows-Sysmon/Operational" EventID=10 TargetImage="*\\lsass.exe"
+  NOT SourceImage IN ("*\\MsMpEng.exe","*\\wininit.exe","*\\csrss.exe","*\\svchost.exe","*\\lsm.exe","*\\WmiPrvSE.exe","*\\VsTskMgr.exe")
+| stats count min(_time) AS first max(_time) AS last values(GrantedAccess) AS access_masks BY host SourceImage
+| eval first=strftime(first,"%F %T"), last=strftime(last,"%F %T")

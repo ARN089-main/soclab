@@ -1,0 +1,4 @@
+2026-12-08T14:53:30.299270+00:00 web-srv-01 crontab[361]: (bob) LIST (bob)
+2026-12-08T14:53:30.309216+00:00 web-srv-01 crontab[366]: (bob) REPLACE (bob)
+2026-12-08T15:00:01.091692+00:00 web-srv-01 CRON[445]: (bob) CMD (/tmp/.update.sh)
+2026-12-08T15:05:36.752828+00:00 web-srv-01 crontab[512]: (root) LIST (bob)

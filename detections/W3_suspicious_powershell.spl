@@ -1,0 +1,6 @@
+```W3 | Suspicious PowerShell: encoded commands, download cradles, in-memory execution | MITRE T1059.001, T1027 | Severity: High```
+index=windows Channel="Microsoft-Windows-Sysmon/Operational" EventID=1 Image IN ("*\\powershell.exe","*\\pwsh.exe")
+  (CommandLine="* -enc*" OR CommandLine="*-EncodedCommand*" OR CommandLine="*IEX*" OR CommandLine="*DownloadString*" OR CommandLine="*Invoke-Expression*" OR CommandLine="*-nop*" OR CommandLine="*hidden*" OR CommandLine="*FromBase64String*")
+| eval cmd_short=substr(CommandLine,1,200)
+| stats count min(_time) AS first BY host User ParentImage Image cmd_short
+| eval first=strftime(first,"%F %T")

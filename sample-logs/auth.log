@@ -1,0 +1,190 @@
+2026-12-08T14:52:55.390552+00:00 web-srv-01 sshd[137]: Connection from 172.28.0.66 port 37520 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:52:55.396147+00:00 web-srv-01 sshd[137]: kex_exchange_identification: Connection closed by remote host
+2026-12-08T14:52:55.396168+00:00 web-srv-01 sshd[137]: Connection closed by 172.28.0.66 port 37520
+2026-12-08T14:53:00.540424+00:00 web-srv-01 sshd[138]: Connection from 172.28.0.66 port 37530 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:00.592849+00:00 web-srv-01 sshd[138]: Invalid user admin from 172.28.0.66 port 37530
+2026-12-08T14:53:00.594570+00:00 web-srv-01 sshd[138]: Received disconnect from 172.28.0.66 port 37530:11: Bye Bye [preauth]
+2026-12-08T14:53:00.594583+00:00 web-srv-01 sshd[138]: Disconnected from invalid user admin 172.28.0.66 port 37530 [preauth]
+2026-12-08T14:53:00.821867+00:00 web-srv-01 sshd[143]: Connection from 172.28.0.66 port 37568 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:00.824129+00:00 web-srv-01 sshd[140]: Connection from 172.28.0.66 port 37546 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:00.824306+00:00 web-srv-01 sshd[142]: Connection from 172.28.0.66 port 37566 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:00.824420+00:00 web-srv-01 sshd[141]: Connection from 172.28.0.66 port 37548 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:00.869946+00:00 web-srv-01 sshd[143]: Invalid user oracle from 172.28.0.66 port 37568
+2026-12-08T14:53:00.871684+00:00 web-srv-01 sshd[143]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:00.871705+00:00 web-srv-01 sshd[143]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:00.873883+00:00 web-srv-01 sshd[142]: Invalid user test from 172.28.0.66 port 37566
+2026-12-08T14:53:00.875307+00:00 web-srv-01 sshd[141]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=root
+2026-12-08T14:53:00.875642+00:00 web-srv-01 sshd[142]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:00.875665+00:00 web-srv-01 sshd[142]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:00.878224+00:00 web-srv-01 sshd[140]: Invalid user admin from 172.28.0.66 port 37546
+2026-12-08T14:53:00.881576+00:00 web-srv-01 sshd[140]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:00.881621+00:00 web-srv-01 sshd[140]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:02.877932+00:00 web-srv-01 sshd[143]: Failed password for invalid user oracle from 172.28.0.66 port 37568 ssh2
+2026-12-08T14:53:02.881872+00:00 web-srv-01 sshd[141]: Failed password for root from 172.28.0.66 port 37548 ssh2
+2026-12-08T14:53:02.881941+00:00 web-srv-01 sshd[142]: Failed password for invalid user test from 172.28.0.66 port 37566 ssh2
+2026-12-08T14:53:02.887931+00:00 web-srv-01 sshd[140]: Failed password for invalid user admin from 172.28.0.66 port 37546 ssh2
+2026-12-08T14:53:03.011480+00:00 web-srv-01 sshd[142]: Received disconnect from 172.28.0.66 port 37566:11: Bye Bye [preauth]
+2026-12-08T14:53:03.011525+00:00 web-srv-01 sshd[142]: Disconnected from invalid user test 172.28.0.66 port 37566 [preauth]
+2026-12-08T14:53:03.020336+00:00 web-srv-01 sshd[148]: Connection from 172.28.0.66 port 37574 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:03.079206+00:00 web-srv-01 sshd[148]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=ubuntu
+2026-12-08T14:53:03.086105+00:00 web-srv-01 sshd[143]: Received disconnect from 172.28.0.66 port 37568:11: Bye Bye [preauth]
+2026-12-08T14:53:03.086169+00:00 web-srv-01 sshd[143]: Disconnected from invalid user oracle 172.28.0.66 port 37568 [preauth]
+2026-12-08T14:53:03.100323+00:00 web-srv-01 sshd[150]: Connection from 172.28.0.66 port 39162 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:03.150917+00:00 web-srv-01 sshd[150]: Invalid user postgres from 172.28.0.66 port 39162
+2026-12-08T14:53:03.152786+00:00 web-srv-01 sshd[150]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:03.152810+00:00 web-srv-01 sshd[150]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:03.666978+00:00 web-srv-01 sshd[141]: Received disconnect from 172.28.0.66 port 37548:11: Bye Bye [preauth]
+2026-12-08T14:53:03.667019+00:00 web-srv-01 sshd[141]: Disconnected from authenticating user root 172.28.0.66 port 37548 [preauth]
+2026-12-08T14:53:03.683122+00:00 web-srv-01 sshd[152]: Connection from 172.28.0.66 port 39176 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:03.731693+00:00 web-srv-01 sshd[152]: Invalid user deploy from 172.28.0.66 port 39176
+2026-12-08T14:53:03.733342+00:00 web-srv-01 sshd[152]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:03.733364+00:00 web-srv-01 sshd[152]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:04.066300+00:00 web-srv-01 sshd[140]: Received disconnect from 172.28.0.66 port 37546:11: Bye Bye [preauth]
+2026-12-08T14:53:04.066324+00:00 web-srv-01 sshd[140]: Disconnected from invalid user admin 172.28.0.66 port 37546 [preauth]
+2026-12-08T14:53:04.076884+00:00 web-srv-01 sshd[154]: Connection from 172.28.0.66 port 39182 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:04.130391+00:00 web-srv-01 sshd[154]: Invalid user git from 172.28.0.66 port 39182
+2026-12-08T14:53:04.132994+00:00 web-srv-01 sshd[154]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:04.133020+00:00 web-srv-01 sshd[154]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:05.497971+00:00 web-srv-01 sshd[148]: Failed password for ubuntu from 172.28.0.66 port 37574 ssh2
+2026-12-08T14:53:05.571425+00:00 web-srv-01 sshd[150]: Failed password for invalid user postgres from 172.28.0.66 port 39162 ssh2
+2026-12-08T14:53:06.151968+00:00 web-srv-01 sshd[152]: Failed password for invalid user deploy from 172.28.0.66 port 39176 ssh2
+2026-12-08T14:53:06.355480+00:00 web-srv-01 sshd[154]: Failed password for invalid user git from 172.28.0.66 port 39182 ssh2
+2026-12-08T14:53:06.756083+00:00 web-srv-01 sshd[148]: Received disconnect from 172.28.0.66 port 37574:11: Bye Bye [preauth]
+2026-12-08T14:53:06.756126+00:00 web-srv-01 sshd[148]: Disconnected from authenticating user ubuntu 172.28.0.66 port 37574 [preauth]
+2026-12-08T14:53:06.772386+00:00 web-srv-01 sshd[156]: Connection from 172.28.0.66 port 39184 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:06.826292+00:00 web-srv-01 sshd[156]: Invalid user user from 172.28.0.66 port 39184
+2026-12-08T14:53:06.828066+00:00 web-srv-01 sshd[156]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:06.828088+00:00 web-srv-01 sshd[156]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:06.958448+00:00 web-srv-01 sshd[150]: Received disconnect from 172.28.0.66 port 39162:11: Bye Bye [preauth]
+2026-12-08T14:53:06.958495+00:00 web-srv-01 sshd[150]: Disconnected from invalid user postgres 172.28.0.66 port 39162 [preauth]
+2026-12-08T14:53:06.977096+00:00 web-srv-01 sshd[158]: Connection from 172.28.0.66 port 39186 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:07.022829+00:00 web-srv-01 sshd[154]: Connection closed by invalid user git 172.28.0.66 port 39182 [preauth]
+2026-12-08T14:53:07.027941+00:00 web-srv-01 sshd[158]: Invalid user ftp from 172.28.0.66 port 39186
+2026-12-08T14:53:07.030035+00:00 web-srv-01 sshd[158]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-08T14:53:07.030064+00:00 web-srv-01 sshd[158]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66 
+2026-12-08T14:53:07.696781+00:00 web-srv-01 sshd[152]: Connection closed by invalid user deploy 172.28.0.66 port 39176 [preauth]
+2026-12-08T14:53:08.326985+00:00 web-srv-01 sshd[156]: Failed password for invalid user user from 172.28.0.66 port 39184 ssh2
+2026-12-08T14:53:08.664953+00:00 web-srv-01 sshd[158]: Failed password for invalid user ftp from 172.28.0.66 port 39186 ssh2
+2026-12-08T14:53:08.961371+00:00 web-srv-01 sshd[156]: Connection closed by invalid user user 172.28.0.66 port 39184 [preauth]
+2026-12-08T14:53:10.092784+00:00 web-srv-01 sshd[158]: Connection closed by invalid user ftp 172.28.0.66 port 39186 [preauth]
+2026-12-08T14:53:10.148365+00:00 web-srv-01 sshd[160]: Connection from 172.28.0.66 port 39198 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:10.200889+00:00 web-srv-01 sshd[160]: Received disconnect from 172.28.0.66 port 39198:11: Bye Bye [preauth]
+2026-12-08T14:53:10.200917+00:00 web-srv-01 sshd[160]: Disconnected from authenticating user bob 172.28.0.66 port 39198 [preauth]
+2026-12-08T14:53:10.425874+00:00 web-srv-01 sshd[165]: Connection from 172.28.0.66 port 39236 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:10.429639+00:00 web-srv-01 sshd[162]: Connection from 172.28.0.66 port 39204 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:10.429744+00:00 web-srv-01 sshd[163]: Connection from 172.28.0.66 port 39216 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:10.430394+00:00 web-srv-01 sshd[164]: Connection from 172.28.0.66 port 39218 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:10.524391+00:00 web-srv-01 sshd[165]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=bob
+2026-12-08T14:53:10.527130+00:00 web-srv-01 sshd[162]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=bob
+2026-12-08T14:53:10.533971+00:00 web-srv-01 sshd[163]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=bob
+2026-12-08T14:53:10.535565+00:00 web-srv-01 sshd[164]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=bob
+2026-12-08T14:53:13.237981+00:00 web-srv-01 sshd[165]: Failed password for bob from 172.28.0.66 port 39236 ssh2
+2026-12-08T14:53:13.240904+00:00 web-srv-01 sshd[162]: Failed password for bob from 172.28.0.66 port 39204 ssh2
+2026-12-08T14:53:13.247864+00:00 web-srv-01 sshd[163]: Failed password for bob from 172.28.0.66 port 39216 ssh2
+2026-12-08T14:53:13.249928+00:00 web-srv-01 sshd[164]: Failed password for bob from 172.28.0.66 port 39218 ssh2
+2026-12-08T14:53:17.374655+00:00 web-srv-01 sshd[170]: Connection from 172.28.0.30 port 38550 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:17.627942+00:00 web-srv-01 sshd[170]: Accepted password for alice from 172.28.0.30 port 38550 ssh2
+2026-12-08T14:53:17.629596+00:00 web-srv-01 sshd[170]: pam_unix(sshd:session): session opened for user alice(uid=1001) by alice(uid=0)
+2026-12-08T14:53:17.643367+00:00 web-srv-01 sshd[170]: User child is on pid 181
+2026-12-08T14:53:17.686168+00:00 web-srv-01 sshd[181]: Starting session: command for alice from 172.28.0.30 port 38550 id 0
+2026-12-08T14:53:17.786581+00:00 web-srv-01 sudo:    alice : PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+2026-12-08T14:53:17.787037+00:00 web-srv-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by alice(uid=1001)
+2026-12-08T14:53:17.792699+00:00 web-srv-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-08T14:53:17.792846+00:00 web-srv-01 sshd[164]: Failed password for bob from 172.28.0.66 port 39218 ssh2
+2026-12-08T14:53:17.805220+00:00 web-srv-01 sshd[181]: Received disconnect from 172.28.0.30 port 38550:11: disconnected by user
+2026-12-08T14:53:17.805534+00:00 web-srv-01 sshd[181]: Disconnected from user alice 172.28.0.30 port 38550
+2026-12-08T14:53:17.806201+00:00 web-srv-01 sshd[170]: pam_unix(sshd:session): session closed for user alice
+2026-12-08T14:53:17.808985+00:00 web-srv-01 sshd[163]: Failed password for bob from 172.28.0.66 port 39216 ssh2
+2026-12-08T14:53:17.809953+00:00 web-srv-01 sshd[165]: Failed password for bob from 172.28.0.66 port 39236 ssh2
+2026-12-08T14:53:17.812845+00:00 web-srv-01 sshd[162]: Failed password for bob from 172.28.0.66 port 39204 ssh2
+2026-12-08T14:53:19.802962+00:00 web-srv-01 sshd[164]: Failed password for bob from 172.28.0.66 port 39218 ssh2
+2026-12-08T14:53:19.804837+00:00 web-srv-01 sshd[165]: Failed password for bob from 172.28.0.66 port 39236 ssh2
+2026-12-08T14:53:19.814923+00:00 web-srv-01 sshd[162]: Failed password for bob from 172.28.0.66 port 39204 ssh2
+2026-12-08T14:53:19.824995+00:00 web-srv-01 sshd[163]: Failed password for bob from 172.28.0.66 port 39216 ssh2
+2026-12-08T14:53:22.344532+00:00 web-srv-01 sshd[164]: Failed password for bob from 172.28.0.66 port 39218 ssh2
+2026-12-08T14:53:22.345946+00:00 web-srv-01 sshd[165]: Failed password for bob from 172.28.0.66 port 39236 ssh2
+2026-12-08T14:53:22.354885+00:00 web-srv-01 sshd[162]: Failed password for bob from 172.28.0.66 port 39204 ssh2
+2026-12-08T14:53:22.367952+00:00 web-srv-01 sshd[163]: Failed password for bob from 172.28.0.66 port 39216 ssh2
+2026-12-08T14:53:23.572566+00:00 web-srv-01 sshd[165]: Accepted password for bob from 172.28.0.66 port 39236 ssh2
+2026-12-08T14:53:23.574006+00:00 web-srv-01 sshd[165]: pam_unix(sshd:session): session opened for user bob(uid=1002) by bob(uid=0)
+2026-12-08T14:53:23.592342+00:00 web-srv-01 sshd[165]: User child is on pid 228
+2026-12-08T14:53:23.593792+00:00 web-srv-01 sshd[228]: Connection closed by 172.28.0.66 port 39236
+2026-12-08T14:53:23.593835+00:00 web-srv-01 sshd[228]: Transferred: sent 2428, received 1348 bytes
+2026-12-08T14:53:23.593858+00:00 web-srv-01 sshd[228]: Closing connection to 172.28.0.66 port 39236
+2026-12-08T14:53:23.594135+00:00 web-srv-01 sshd[165]: pam_unix(sshd:session): session closed for user bob
+2026-12-08T14:53:26.030738+00:00 web-srv-01 sshd[164]: Failed password for bob from 172.28.0.66 port 39218 ssh2
+2026-12-08T14:53:26.032832+00:00 web-srv-01 sshd[162]: Failed password for bob from 172.28.0.66 port 39204 ssh2
+2026-12-08T14:53:26.044862+00:00 web-srv-01 sshd[163]: Failed password for bob from 172.28.0.66 port 39216 ssh2
+2026-12-08T14:53:26.080480+00:00 web-srv-01 sshd[164]: Connection closed by authenticating user bob 172.28.0.66 port 39218 [preauth]
+2026-12-08T14:53:26.080723+00:00 web-srv-01 sshd[164]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=bob
+2026-12-08T14:53:26.080728+00:00 web-srv-01 sshd[164]: PAM service(sshd) ignoring max retries; 5 > 3
+2026-12-08T14:53:26.090672+00:00 web-srv-01 sshd[162]: Connection closed by authenticating user bob 172.28.0.66 port 39204 [preauth]
+2026-12-08T14:53:26.091071+00:00 web-srv-01 sshd[162]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=bob
+2026-12-08T14:53:26.091078+00:00 web-srv-01 sshd[162]: PAM service(sshd) ignoring max retries; 5 > 3
+2026-12-08T14:53:26.100714+00:00 web-srv-01 sshd[163]: Connection closed by authenticating user bob 172.28.0.66 port 39216 [preauth]
+2026-12-08T14:53:26.101059+00:00 web-srv-01 sshd[163]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.66  user=bob
+2026-12-08T14:53:26.101066+00:00 web-srv-01 sshd[163]: PAM service(sshd) ignoring max retries; 5 > 3
+2026-12-08T14:53:29.620020+00:00 web-srv-01 sshd[229]: Connection from 172.28.0.66 port 43018 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:29.875958+00:00 web-srv-01 sshd[229]: Accepted password for bob from 172.28.0.66 port 43018 ssh2
+2026-12-08T14:53:29.877446+00:00 web-srv-01 sshd[229]: pam_unix(sshd:session): session opened for user bob(uid=1002) by bob(uid=0)
+2026-12-08T14:53:29.891818+00:00 web-srv-01 sshd[229]: User child is on pid 240
+2026-12-08T14:53:29.934303+00:00 web-srv-01 sshd[240]: Starting session: command for bob from 172.28.0.66 port 43018 id 0
+2026-12-08T14:53:30.008377+00:00 web-srv-01 sudo: pam_unix(sudo:auth): conversation failed
+2026-12-08T14:53:30.008385+00:00 web-srv-01 sudo: pam_unix(sudo:auth): auth could not identify password for [bob]
+2026-12-08T14:53:30.076034+00:00 web-srv-01 sudo:      bob : PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/cat /etc/shadow
+2026-12-08T14:53:30.076387+00:00 web-srv-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by bob(uid=1002)
+2026-12-08T14:53:30.078683+00:00 web-srv-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-08T14:53:30.150480+00:00 web-srv-01 sudo:      bob : PWD=/home/bob ; USER=root ; COMMAND=/usr/sbin/useradd -m -s /bin/bash sysupdate
+2026-12-08T14:53:30.150800+00:00 web-srv-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by bob(uid=1002)
+2026-12-08T14:53:30.168752+00:00 web-srv-01 useradd[315]: new group: name=sysupdate, GID=1004
+2026-12-08T14:53:30.168929+00:00 web-srv-01 useradd[315]: new user: name=sysupdate, UID=1004, GID=1004, home=/home/sysupdate, shell=/bin/bash, from=none
+2026-12-08T14:53:30.189741+00:00 web-srv-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-08T14:53:30.216209+00:00 web-srv-01 sudo:      bob : PWD=/home/bob ; USER=root ; COMMAND=/usr/bin/sh -c 'echo "sysupdate:Backd00r!" | chpasswd'
+2026-12-08T14:53:30.216913+00:00 web-srv-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by bob(uid=1002)
+2026-12-08T14:53:30.250325+00:00 web-srv-01 chpasswd[337]: pam_unix(chpasswd:chauthtok): password changed for sysupdate
+2026-12-08T14:53:30.253189+00:00 web-srv-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-08T14:53:30.277718+00:00 web-srv-01 sudo:      bob : PWD=/home/bob ; USER=root ; COMMAND=/usr/sbin/usermod -aG sudo sysupdate
+2026-12-08T14:53:30.278055+00:00 web-srv-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by bob(uid=1002)
+2026-12-08T14:53:30.286501+00:00 web-srv-01 usermod[352]: add 'sysupdate' to group 'sudo'
+2026-12-08T14:53:30.286563+00:00 web-srv-01 usermod[352]: add 'sysupdate' to shadow group 'sudo'
+2026-12-08T14:53:30.295806+00:00 web-srv-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-08T14:53:30.330130+00:00 web-srv-01 sshd[240]: Received disconnect from 172.28.0.66 port 43018:11: disconnected by user
+2026-12-08T14:53:30.330304+00:00 web-srv-01 sshd[240]: Disconnected from user bob 172.28.0.66 port 43018
+2026-12-08T14:53:30.330897+00:00 web-srv-01 sshd[229]: pam_unix(sshd:session): session closed for user bob
+2026-12-08T14:53:30.349562+00:00 web-srv-01 sshd[377]: Connection from 172.28.0.66 port 43032 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:53:30.598447+00:00 web-srv-01 sshd[377]: Accepted password for sysupdate from 172.28.0.66 port 43032 ssh2
+2026-12-08T14:53:30.599813+00:00 web-srv-01 sshd[377]: pam_unix(sshd:session): session opened for user sysupdate(uid=1004) by sysupdate(uid=0)
+2026-12-08T14:53:30.614061+00:00 web-srv-01 sshd[377]: User child is on pid 388
+2026-12-08T14:53:30.656125+00:00 web-srv-01 sshd[388]: Starting session: command for sysupdate from 172.28.0.66 port 43032 id 0
+2026-12-08T14:53:30.671392+00:00 web-srv-01 sshd[388]: Close session: user sysupdate from 172.28.0.66 port 43032 id 0
+2026-12-08T14:53:30.671509+00:00 web-srv-01 sshd[388]: Received disconnect from 172.28.0.66 port 43032:11: disconnected by user
+2026-12-08T14:53:30.671792+00:00 web-srv-01 sshd[388]: Disconnected from user sysupdate 172.28.0.66 port 43032
+2026-12-08T14:53:30.672478+00:00 web-srv-01 sshd[377]: pam_unix(sshd:session): session closed for user sysupdate
+2026-12-08T14:58:47.824566+00:00 web-srv-01 sshd[395]: Connection from 172.28.0.30 port 36470 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T14:58:48.051156+00:00 web-srv-01 sshd[395]: Accepted password for alice from 172.28.0.30 port 36470 ssh2
+2026-12-08T14:58:48.052541+00:00 web-srv-01 sshd[395]: pam_unix(sshd:session): session opened for user alice(uid=1001) by alice(uid=0)
+2026-12-08T14:58:48.065763+00:00 web-srv-01 sshd[395]: User child is on pid 406
+2026-12-08T14:58:48.108234+00:00 web-srv-01 sshd[406]: Starting session: command for alice from 172.28.0.30 port 36470 id 0
+2026-12-08T14:58:48.204547+00:00 web-srv-01 sudo:    alice : PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+2026-12-08T14:58:48.204894+00:00 web-srv-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by alice(uid=1001)
+2026-12-08T14:58:48.209744+00:00 web-srv-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-08T14:58:48.221420+00:00 web-srv-01 sshd[406]: Close session: user alice from 172.28.0.30 port 36470 id 0
+2026-12-08T14:58:48.221470+00:00 web-srv-01 sshd[406]: Received disconnect from 172.28.0.30 port 36470:11: disconnected by user
+2026-12-08T14:58:48.221619+00:00 web-srv-01 sshd[406]: Disconnected from user alice 172.28.0.30 port 36470
+2026-12-08T14:58:48.222185+00:00 web-srv-01 sshd[395]: pam_unix(sshd:session): session closed for user alice
+2026-12-08T15:00:01.090738+00:00 web-srv-01 CRON[444]: pam_unix(cron:session): session opened for user bob(uid=1002) by bob(uid=0)
+2026-12-08T15:04:12.247016+00:00 web-srv-01 sshd[448]: Connection from 172.28.0.30 port 45412 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T15:04:12.466333+00:00 web-srv-01 sshd[448]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=172.28.0.30  user=alice
+2026-12-08T15:04:14.397505+00:00 web-srv-01 sshd[448]: Failed password for alice from 172.28.0.30 port 45412 ssh2
+2026-12-08T15:04:15.741529+00:00 web-srv-01 sshd[448]: Connection closed by authenticating user alice 172.28.0.30 port 45412 [preauth]
+2026-12-08T15:04:15.760976+00:00 web-srv-01 sshd[450]: Connection from 172.28.0.30 port 35826 on 172.28.0.20 port 22 rdomain ""
+2026-12-08T15:04:15.980319+00:00 web-srv-01 sshd[450]: Accepted password for alice from 172.28.0.30 port 35826 ssh2
+2026-12-08T15:04:15.982228+00:00 web-srv-01 sshd[450]: pam_unix(sshd:session): session opened for user alice(uid=1001) by alice(uid=0)
+2026-12-08T15:04:15.996586+00:00 web-srv-01 sshd[450]: User child is on pid 461
+2026-12-08T15:04:16.039201+00:00 web-srv-01 sshd[461]: Starting session: command for alice from 172.28.0.30 port 35826 id 0
+2026-12-08T15:04:16.134387+00:00 web-srv-01 sudo:    alice : PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl status cron
+2026-12-08T15:04:16.134784+00:00 web-srv-01 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by alice(uid=1001)
+2026-12-08T15:04:16.138843+00:00 web-srv-01 sudo: pam_unix(sudo:session): session closed for user root
+2026-12-08T15:04:16.151590+00:00 web-srv-01 sshd[461]: Received disconnect from 172.28.0.30 port 35826:11: disconnected by user
+2026-12-08T15:04:16.151762+00:00 web-srv-01 sshd[461]: Disconnected from user alice 172.28.0.30 port 35826
+2026-12-08T15:04:16.152339+00:00 web-srv-01 sshd[450]: pam_unix(sshd:session): session closed for user alice

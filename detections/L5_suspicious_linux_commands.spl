@@ -1,0 +1,13 @@
+```L5 | Suspicious commands in SSH sessions | MITRE T1105, T1003.008, T1053.003, T1070.003, T1033 | Severity: Medium-High```
+index=linux sourcetype=linux:bash_audit
+| eval technique=case(
+    match(command,"(curl|wget)\s.*https?://"),              "T1105 Ingress Tool Transfer",
+    match(command,"/etc/shadow"),                            "T1003.008 Credential Access /etc/shadow",
+    match(command,"crontab|/etc/cron"),                      "T1053.003 Cron Persistence",
+    match(command,"history -c|rm .*bash_history|unset HISTFILE"), "T1070.003 Clear Command History",
+    match(command,"chmod \+x\s+/tmp|/dev/shm|/tmp/\."),     "T1059 Execution from temp dir",
+    match(command,"base64 -d|nc -e|/dev/tcp/|bash -i"),      "T1059.004 Reverse shell / obfuscation",
+    match(command,"^(whoami|id|uname -a|sudo -l)"),          "T1033 Discovery")
+| where isnotnull(technique)
+| table _time host user src_ip technique command
+| sort _time

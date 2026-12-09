@@ -1,0 +1,12 @@
+```L2 | Successful login after brute force | MITRE T1110 -> T1078 Valid Accounts | Severity: HIGH```
+```Trigger: a source IP with >= 5 failures that later gets an Accepted login. Likely compromise.```
+index=linux sourcetype=linux_secure ("Failed password" OR "Accepted password")
+| eval outcome=if(searchmatch("Accepted"),"success","failure")
+| stats count(eval(outcome="failure")) AS failures
+        count(eval(outcome="success")) AS successes
+        min(eval(if(outcome="failure",_time,null()))) AS first_failure
+        min(eval(if(outcome="success",_time,null()))) AS first_success
+        values(eval(if(outcome="success",user,null()))) AS compromised_users
+        BY src_ip host
+| where failures >= 5 AND successes > 0 AND first_success > first_failure
+| eval first_failure=strftime(first_failure,"%F %T"), first_success=strftime(first_success,"%F %T")

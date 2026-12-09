@@ -1,0 +1,5 @@
+```L3 | SSH username enumeration / password spraying | MITRE T1110.003, T1087 | Severity: Medium```
+```Trigger: one source tries >= 3 usernames that do not exist on the host```
+index=linux sourcetype=linux_secure "Invalid user"
+| stats dc(invalid_user) AS distinct_invalid_users values(invalid_user) AS usernames count BY src_ip host
+| where distinct_invalid_users >= 3

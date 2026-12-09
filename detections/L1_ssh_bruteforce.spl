@@ -1,0 +1,7 @@
+```L1 | SSH brute force | MITRE T1110.001 Password Guessing | Severity: Medium```
+```Trigger: >= 5 failed SSH passwords from one source IP within 5 minutes```
+index=linux sourcetype=linux_secure "Failed password"
+| bin _time span=5m
+| stats count AS failures dc(user) AS users_tried values(user) AS users BY _time src_ip host
+| where failures >= 5
+| sort - failures

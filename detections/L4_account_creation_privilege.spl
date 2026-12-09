@@ -1,0 +1,6 @@
+```L4 | Local account created or added to sudo group | MITRE T1136.001, T1098 | Severity: HIGH```
+index=linux sourcetype=linux_secure (process=useradd OR process=usermod OR process=chpasswd OR (process=sudo COMMAND=*))
+| where isnotnull(new_user) OR isnotnull(group) OR match(sudo_command,"useradd|usermod|chpasswd|passwd|visudo|sudoers")
+| eval activity=case(isnotnull(new_user),"new user: ".new_user, isnotnull(group),"added ".mod_user." to group ".group, true(),"sudo: ".sudo_command)
+| table _time host sudo_user activity
+| sort _time

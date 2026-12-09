@@ -1,0 +1,7 @@
+```W4 | LOLBin abuse: bitsadmin / mshta / regsvr32 / certutil / rundll32 | MITRE T1197, T1218 | Severity: High```
+index=windows Channel="Microsoft-Windows-Sysmon/Operational" EventID=1
+  Image IN ("*\\bitsadmin.exe","*\\mshta.exe","*\\regsvr32.exe","*\\certutil.exe","*\\rundll32.exe")
+| eval lolbin=lower(mvindex(split(Image,"\\"),-1))
+| eval suspicious=if(match(CommandLine,"(?i)https?://|/transfer|scrobj|javascript:|vbscript:|\.hta|-urlcache|comsvcs|\\\\Users\\\\Public|\\\\Temp\\\\"),"yes","no")
+| table _time host User ParentImage lolbin suspicious CommandLine
+| sort _time
