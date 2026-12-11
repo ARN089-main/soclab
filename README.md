@@ -4,7 +4,7 @@ A self-contained Security Operations Center lab in Docker. A Linux server ships 
 Universal Forwarder, an admin workstation produces normal background activity, and an attacker box runs a
 scripted intrusion. I wrote 10 detections mapped to MITRE ATT&CK (5 Linux, 5 Windows), ran a full attack chain,
 investigated it in Splunk and wrote it up as an incident report. Then I added an 11th rule to close a gap the
-investigation found.
+investigation found, and connected a live Windows 11 VM that streams its own Sysmon logs into Splunk.
 
 **Results**
 
@@ -17,6 +17,8 @@ investigation found.
 - The Windows rules found Mimikatz reading LSASS memory, an LSASS dump through `comsvcs.dll`, LOLBin downloads and
   execution (`bitsadmin`, `mshta`), and a backdoor user created over WMI, in 20,465 real Sysmon and Security events.
 - The investigation found 8 detection gaps, each documented with a fix. One is now closed by rule L6.
+- A live Windows 11 VM (KVM) sends Sysmon, Security and PowerShell logs to Splunk through its own Universal
+  Forwarder, set up by one script. Attack tests on it come next ([docs/windows-vm.md](docs/windows-vm.md)).
 
 **Incident report:** [INC-2026-001: SSH brute force leading to root-level compromise and a backdoor account](docs/incident-reports/INC-2026-001-ssh-bruteforce-backdoor.md)
 
@@ -48,6 +50,7 @@ flowchart LR
     web["web-srv-01 · 172.28.0.20<br/>sshd, sudo, cron, bash audit<br/>→ rsyslog"] -- "shared log volume" --> uf
     uf["uf-web-srv-01 · 172.28.0.21<br/>Splunk Universal Forwarder"] -- "TCP 9997" --> splunk
     otrf["OTRF Windows datasets<br/>Sysmon, Security, PowerShell"] -- "file monitor" --> splunk
+    win["WIN11-SOC · KVM VM<br/>Sysmon, Security, PowerShell<br/>→ Universal Forwarder"] -- "TCP 9997 (VM bridge only)" --> splunk
     splunk["splunk · 172.28.0.10<br/>Splunk Enterprise<br/>indexes, alerts, dashboard"] -- "localhost:8000" --> analyst["Analyst"]
 ```
 
@@ -64,14 +67,15 @@ command to syslog (`user`, `src_ip`, `pwd`, `cmd`). It stands in for `auditd` or
 container. It can be bypassed (for example with `/bin/sh`); see [Limitations](#limitations).
 
 **Windows telemetry:** five recorded attacks from the [OTRF Security-Datasets](https://github.com/OTRF/Security-Datasets)
-project are indexed directly from `data/windows/`. A plan for adding a live Windows VM with Sysmon is in
-[docs/windows-vm.md](docs/windows-vm.md).
+project are indexed directly from `data/windows/`. A live Windows 11 VM (`WIN11-SOC`) adds its own Sysmon, Security
+and PowerShell events; how it's built, and the problems found along the way, are in [docs/windows-vm.md](docs/windows-vm.md).
 
 ## Detections
 
 Each rule is one file in [`detections/`](detections/). [`scripts/gen_savedsearches.py`](scripts/gen_savedsearches.py)
-turns them into `savedsearches.conf` (detection as code). Linux rules run every 5 minutes over the last 15 minutes,
-with alert suppression for 30 minutes. Windows rules are saved reports, because their data is historical.
+turns them into `savedsearches.conf` (detection as code). All rules run every 5 minutes over the last 15 minutes,
+with alert suppression for 30 minutes. To hunt the historical OTRF data, open a W rule and set the time range to
+All time.
 
 | ID | Detection | MITRE ATT&CK | Severity | Result in this lab |
 |---|---|---|---|---|
@@ -84,7 +88,7 @@ with alert suppression for 30 minutes. Windows rules are saved reports, because 
 | W1 | Process accessing LSASS memory (Sysmon EID 10) | T1003.001 | Critical | Found Empire/Mimikatz in PowerShell (`GrantedAccess 0x1010`) and `rundll32` |
 | W2 | LSASS dump with `comsvcs.dll` MiniDump | T1003.001 | Critical | Found `rundll32 comsvcs.dll MiniDump` |
 | W3 | Suspicious PowerShell: encoded commands, download cradles | T1059.001, T1027 | High | No results: the datasets contain no PowerShell process starts (a data gap, documented) |
-| W4 | LOLBin abuse: `bitsadmin`, `mshta`, `regsvr32`, `certutil`, `rundll32` | T1197, T1218 | High | Found a BITS download and `mshta` running an HTA from the Startup folder |
+| W4 | LOLBin abuse: `bitsadmin`, `mshta`, `regsvr32`, `certutil`, `rundll32` | T1197, T1218 | High | Found a BITS download and `mshta` running an HTA from the Startup folder. Alerts only on suspicious command lines: on the live VM, normal installs run `rundll32` constantly |
 | W5 | Windows account creation / admin group change (4720, 4724, 4728, 4732) | T1136.001, T1098 | High | Found `wmic /node:` remotely creating a user `backdoor` (T1047) |
 
 `SOC - INVESTIGATION_timeline` is an extra saved search that puts auth, sudo, account and command events for one IP
@@ -119,6 +123,10 @@ The raw logs from the attack window are in [`sample-logs/`](sample-logs/).
   Renamed it at index time with `SEDCMD`.
 - **A noisy benign baseline:** the admin's `sudo` failed on every login because the remote shell expanded `$` in
   her password. A baseline that looks like an attack trains analysts to ignore alerts.
+- **Recorded data deleted on arrival:** Splunk's default retention (about 6 years) deleted the 2020 OTRF
+  recordings as soon as they were indexed. Raised the `windows` index retention and re-indexed all 20,465 events.
+- **A VM that couldn't reach the SIEM:** Docker's firewall policy broke libvirt's NAT, and then UFW blocked the VM.
+  The kernel log's `[UFW BLOCK]` lines pointed to a narrow allow rule. Details in [docs/windows-vm.md](docs/windows-vm.md).
 - **A rule that never fired (W3):** checking the data showed the activity was there, but only in PowerShell module
   logs, not in process-creation events. Detection coverage depends on data coverage.
 
@@ -134,6 +142,8 @@ make windows-data        # optional: download the 5 OTRF Windows datasets (~75 M
 make up                  # start the lab; Splunk takes 2-3 minutes to become healthy
 make attack              # run the full attack chain (~40 seconds)
 ```
+
+Optional: a live Windows 11 VM needs KVM, about 8 GB of RAM and 30 GB of disk. See [docs/windows-vm.md](docs/windows-vm.md).
 
 Then open http://localhost:8000 (user `admin`, password from `.env`):
 
@@ -163,6 +173,7 @@ dashboards but disables alerting.
 | `detections/` | The 11 detections and the investigation timeline, one SPL file each |
 | `scripts/gen_savedsearches.py` | Builds `savedsearches.conf` from `detections/` |
 | `windows-data/fetch_datasets.sh` | Downloads the OTRF Windows datasets |
+| `windows-endpoint/`, `compose.windows-vm.yml` | Live Windows VM: setup script, forwarder inputs, and the port 9997 publish for the VM bridge |
 | `docs/incident-reports/` | INC-2026-001 and a blank report template |
 | `sample-logs/` | Raw logs from the attack window |
 | `screenshots/` | The images above |
@@ -172,19 +183,19 @@ dashboards but disables alerting.
 - It's a simulation: one scripted attacker, one Linux host, private IPs.
 - No network sensor (Zeek or Suricata), so scans and outbound traffic are mostly invisible.
 - Command auditing through a bash trap isn't tamper-proof. Production would use `auditd` `execve` rules or an EDR.
-- The Windows data is historical telemetry recorded by OTRF, not a live endpoint.
+- The live Windows VM hasn't been attacked yet, so the W1–W5 results above come from the OTRF recordings.
 - Alerts are only recorded in Splunk. There's no email, ticketing or SOAR action.
 - The command log captured a password typed on the command line, a real privacy risk of command logging.
 
 **Next steps:** close the remaining detection gaps from the incident report (account discovery, low-and-slow brute
-force), add Zeek for network visibility, extend W3 to PowerShell 4103/4104 logs, and add a live
-Windows VM.
+force), add Zeek for network visibility, extend W3 to PowerShell 4103/4104 logs, and run Atomic Red Team
+tests on the live Windows VM.
 
 ## Safety
 
 The victim server is deliberately vulnerable and the passwords in this repository are deliberately weak. They exist
 only inside throwaway containers on an isolated Docker network. The SSH server is not published to the host; only the
-Splunk web UI on port 8000 is. Don't reuse these passwords or expose the lab to the internet.
+Splunk web UI on port 8000 is, plus port 9997 on the VM bridge (`192.168.122.1`) when the Windows VM option is on. Don't reuse these passwords or expose the lab to the internet.
 
 ## Credits
 

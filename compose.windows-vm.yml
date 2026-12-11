@@ -1,0 +1,10 @@
+# Optional add-on for the live Windows VM (docs/windows-vm.md).
+# Publishes Splunk's receiving port 9997 on the libvirt NAT bridge only (192.168.122.1), so the VM's
+# Universal Forwarder can reach it while the port stays closed to your Wi-Fi/LAN.
+# Needs libvirt's "default" network to be active, or the splunk container won't start.
+# Enable it by adding this line to .env:
+#   COMPOSE_FILE=docker-compose.yml:compose.windows-vm.yml
+services:
+  splunk:
+    ports:
+      - "192.168.122.1:9997:9997"
