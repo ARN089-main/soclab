@@ -197,7 +197,7 @@ Then hunt for other persistence the attacker may have added without it showing i
 | Gap | Fix |
 |---|---|
 | The ping sweep and port scan were almost invisible (one sshd log line), because there is no network telemetry | Add Zeek or Suricata, plus a port-scan detection |
-| The cron job executing `/tmp/.update.sh` did not trigger any alert, even though `linux:cron` data is indexed | New rule: cron `CMD` running from `/tmp`, `/dev/shm` or hidden files |
+| The cron job executing `/tmp/.update.sh` did not trigger any alert, even though `linux:cron` data is indexed | New rule: cron `CMD` running from `/tmp`, `/dev/shm` or hidden files. **Done:** rule L6, added 2026-12-11. On a re-run of the attack it matched the payload's first execution (19:10:01 UTC). |
 | `cat /etc/passwd` (account discovery) is not covered by L5 | Add a T1087.001 pattern to L5 |
 | Alerts run every 5 minutes, so time to detect can be up to 5 minutes | Run L2 (the highest fidelity) every minute or in real time |
 | The command audit log stored the plaintext password (`echo "sunshine1"`) | Restrict access to `index=linux`; mask secrets at index time with `SEDCMD` |

@@ -1,0 +1,11 @@
+```L6 | Suspicious cron job execution (temp dir, hidden file, download, reverse shell) | MITRE T1053.003, T1059.004 | Severity: High```
+index=linux sourcetype=linux:cron "CMD ("
+| rex "CRON\[\d+\]: \((?<cron_user>[^)]+)\) CMD \((?<cron_cmd>.*)\)\s*$"
+| eval reason=case(
+    match(cron_cmd,"(^|[\s;&|'\"(=])(/tmp|/var/tmp|/dev/shm)/"),         "runs from a world-writable temp dir",
+    match(cron_cmd,"/\.[^/\s;|&)]+($|[\s;|&)])"),                       "runs a hidden file",
+    match(cron_cmd,"(curl|wget)\s.*https?://"),                         "downloads from the internet",
+    match(cron_cmd,"base64\s+(-d|--decode)|/dev/(tcp|udp)/|(^|[^\w])(nc|ncat|netcat)\s.*-e\s"), "reverse shell / obfuscation")
+| where isnotnull(reason)
+| stats count min(_time) AS first max(_time) AS last BY host cron_user cron_cmd reason
+| eval first=strftime(first,"%F %T"), last=strftime(last,"%F %T")

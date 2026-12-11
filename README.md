@@ -3,18 +3,20 @@
 A self-contained Security Operations Center lab in Docker. A Linux server ships its logs to Splunk through a
 Universal Forwarder, an admin workstation produces normal background activity, and an attacker box runs a
 scripted intrusion. I wrote 10 detections mapped to MITRE ATT&CK (5 Linux, 5 Windows), ran a full attack chain,
-investigated it in Splunk and wrote it up as an incident report.
+investigated it in Splunk and wrote it up as an incident report. Then I added an 11th rule to close a gap the
+investigation found.
 
 **Results**
 
 - All 5 Linux alerts fired **96 seconds** after the attacker's first successful login.
 - The attack chain (password spray, brute force, sudo abuse, `/etc/shadow` theft, backdoor admin account, cron
-  persistence, history clearing) took 36 seconds. Every hands-on step was detected; the network scan and the cron
-  job running the payload were not, and are documented as gaps.
+  persistence, history clearing) took 36 seconds. Every hands-on step was detected. The first run missed the network scan
+  and cron running the payload; I added rule L6 for the cron gap, and on a re-run it caught the payload's first
+  execution.
 - The attacker cleared the shell history, but every command had already been forwarded to the SIEM.
 - The Windows rules found Mimikatz reading LSASS memory, an LSASS dump through `comsvcs.dll`, LOLBin downloads and
   execution (`bitsadmin`, `mshta`), and a backdoor user created over WMI, in 20,465 real Sysmon and Security events.
-- The investigation found 8 detection gaps, each documented with a fix.
+- The investigation found 8 detection gaps, each documented with a fix. One is now closed by rule L6.
 
 **Incident report:** [INC-2026-001: SSH brute force leading to root-level compromise and a backdoor account](docs/incident-reports/INC-2026-001-ssh-bruteforce-backdoor.md)
 
@@ -78,6 +80,7 @@ with alert suppression for 30 minutes. Windows rules are saved reports, because 
 | L3 | Username enumeration / password spraying: 3+ non-existent usernames from one IP | T1110.003, T1087 | Medium | Fired: 8 invalid usernames |
 | L4 | Local account created or added to the sudo group | T1136.001, T1098 | High | Fired: backdoor account `sysupdate` |
 | L5 | Suspicious commands in SSH sessions (download, `/etc/shadow`, crontab, history clearing, reverse shells, discovery) | T1105, T1003.008, T1053.003, T1070.003, T1033 | Medium–High | Fired: each command tagged with its technique |
+| L6 | Suspicious cron job execution: a job running from `/tmp`, `/var/tmp` or `/dev/shm`, a hidden file, a download or a reverse shell. Added after INC-2026-001 | T1053.003, T1059.004 | High | Re-run: caught the payload's first cron execution; the system's own cron jobs don't match |
 | W1 | Process accessing LSASS memory (Sysmon EID 10) | T1003.001 | Critical | Found Empire/Mimikatz in PowerShell (`GrantedAccess 0x1010`) and `rundll32` |
 | W2 | LSASS dump with `comsvcs.dll` MiniDump | T1003.001 | Critical | Found `rundll32 comsvcs.dll MiniDump` |
 | W3 | Suspicious PowerShell: encoded commands, download cradles | T1059.001, T1027 | High | No results: the datasets contain no PowerShell process starts (a data gap, documented) |
@@ -101,7 +104,7 @@ into a single timeline.
 | Backdoor account | `useradd sysupdate`, `chpasswd`, `usermod -aG sudo` | T1136.001, T1098 | L4 |
 | Persistence | crontab entry running the payload every 10 minutes | T1053.003 | L5 |
 | Anti-forensics | `history -c`, `rm ~/.bash_history` | T1070.003 | L5 |
-| Payload runs | cron executes `/tmp/.update.sh` | T1053.003 | Not detected (gap) |
+| Payload runs | cron executes `/tmp/.update.sh` | T1053.003 | L6 (added after INC-2026-001, where this was a gap) |
 
 The raw logs from the attack window are in [`sample-logs/`](sample-logs/).
 
@@ -157,7 +160,7 @@ dashboards but disables alerting.
 | `attacker/` | Attacker image, attack scenarios (`00` benign, `01` recon, `02` brute force, `03` post-exploitation), wordlists |
 | `forwarder/apps/soclab_fwd/` | Universal Forwarder inputs and outputs |
 | `splunk/apps/soclab/` | Splunk app: indexes, inputs, parsing (`props.conf`, `transforms.conf`), alerts, dashboard |
-| `detections/` | The 10 detections and the investigation timeline, one SPL file each |
+| `detections/` | The 11 detections and the investigation timeline, one SPL file each |
 | `scripts/gen_savedsearches.py` | Builds `savedsearches.conf` from `detections/` |
 | `windows-data/fetch_datasets.sh` | Downloads the OTRF Windows datasets |
 | `docs/incident-reports/` | INC-2026-001 and a blank report template |
@@ -173,8 +176,8 @@ dashboards but disables alerting.
 - Alerts are only recorded in Splunk. There's no email, ticketing or SOAR action.
 - The command log captured a password typed on the command line, a real privacy risk of command logging.
 
-**Next steps:** close the detection gaps from the incident report (cron running files from `/tmp`, account discovery,
-low-and-slow brute force), add Zeek for network visibility, extend W3 to PowerShell 4103/4104 logs, and add a live
+**Next steps:** close the remaining detection gaps from the incident report (account discovery, low-and-slow brute
+force), add Zeek for network visibility, extend W3 to PowerShell 4103/4104 logs, and add a live
 Windows VM.
 
 ## Safety
