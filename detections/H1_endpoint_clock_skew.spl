@@ -1,0 +1,10 @@
+```H1 | Endpoint clock skew or stalled forwarder | Health check, not an ATT&CK detection | Severity: Medium```
+```Searches by ARRIVAL time (_index_earliest). Events from a clock that runs ahead are stored in the future, where the "last 15 minutes" of every other rule never looks, so the wide earliest/latest here override the scheduled -15m window. The OTRF recordings are left out: they are 2020 data indexed on purpose.```
+index=* earliest=-30d latest=+30d _index_earliest=-15m _index_latest=now NOT sourcetype="otrf:winevent:json"
+| eval skew_min=round((_time-_indextime)/60)
+| stats count AS events count(eval(skew_min > 10)) AS future_events max(skew_min) AS ahead_min max(_time) AS newest max(_indextime) AS last_arrival BY host
+| eval behind_min=round((last_arrival-newest)/60)
+| where future_events > 0 OR behind_min > 30
+| eval problem=if(future_events > 0, "clock ahead: ".future_events." of ".events." events stamped up to ".ahead_min." minutes in the future", "clock behind or forwarder stalled: newest event is ".behind_min." minutes older than its arrival")
+| eval newest=strftime(newest,"%F %T"), last_arrival=strftime(last_arrival,"%F %T")
+| table host problem events future_events ahead_min behind_min newest last_arrival

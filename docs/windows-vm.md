@@ -139,7 +139,8 @@ index=windows host=WIN11-SOC _index_earliest=-15m earliest=0 latest=+2d
 
 A large positive number means the VM's clock is ahead (see the time-zone step in section 3). Those events are stored
 in the future, so the W rules, which search the last 15 minutes, never see them. Events the forwarder sends late, such
-as a backlog after a restart, show up as negative numbers.
+as a backlog after a restart, show up as negative numbers. Health check H1 (`detections/H1_endpoint_clock_skew.spl`)
+runs this check every 5 minutes and alerts on it.
 
 No Splunkbase add-ons are needed. The forwarder sends each event as XML (`renderXml = true`), and the lab's own Splunk
 app parses it (`props.conf` stanza `[XmlWinEventLog]`, `transforms.conf` stanza `[xmlwin_data_fields]`):
@@ -177,7 +178,9 @@ some tests; record what was blocked and what got through.
 - **Every VM event was 13.5 hours in the future** after a restart on 2026-12-14. Data was arriving and the forwarder
   was connected, so it looked healthy; comparing `_time` with `_indextime` showed the gap. The cause was a time-zone
   mismatch between the host and Windows (see step 3). Setting the time zone and restarting fixed it. The 4,198
-  events stamped 2026-12-15 03:15–03:26 UTC were kept as a record of the problem.
+  events stamped 2026-12-15 03:15–03:26 UTC were kept as test data for health check H1, which now alerts on clock
+  skew. Replayed over the lab's history, H1 also found the same problem at the VM's first boot on 2026-12-11: 409
+  events up to 12.8 hours ahead, which had gone unnoticed.
 - **W4 was too noisy on a real machine.** The forwarder's own installer started `rundll32` three times within seconds.
   W4 used to list every LOLBin start with a `suspicious` yes/no column; it now alerts only on suspicious command
   lines, and still finds all three OTRF attacks.

@@ -2,6 +2,7 @@
 """Generate splunk/apps/soclab/default/savedsearches.conf from detections/*.spl.
 Detections (L* Linux, W* Windows) become scheduled alerts: every 5 min over the last 15 min, so W* fire on the
 live Windows VM. To hunt the historical OTRF datasets, open a W* search and set the time range to All time.
+Health checks (H*) are scheduled the same way; their SPL sets its own time range (they search by arrival time).
 Anything else (INVESTIGATION_*) becomes an unscheduled saved report over all time."""
 import pathlib, re
 
@@ -17,7 +18,7 @@ for f in sorted((root / "detections").glob("*.spl")):
     spl = re.sub(r"```.*?```\n?", "", text, flags=re.S).strip()
     body = " \\\n".join(spl.splitlines())
     out.append(f"[{name}]\nsearch = {body}\ndescription = {' | '.join(t.strip() for t in title)}\n")
-    if f.stem[:1] in ("L", "W"):
+    if f.stem[:1] in ("L", "W", "H"):
         out.append(
             "enableSched = 1\ncron_schedule = */5 * * * *\n"
             "dispatch.earliest_time = -15m\ndispatch.latest_time = now\n"

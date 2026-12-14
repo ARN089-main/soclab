@@ -94,6 +94,12 @@ All time.
 `SOC - INVESTIGATION_timeline` is an extra saved search that puts auth, sudo, account and command events for one IP
 into a single timeline.
 
+`SOC - H1` is a health check, not an ATT&CK detection. Every 5 minutes it looks at the events that **arrived** in the
+last 15 minutes and alerts when a machine's clock runs more than 10 minutes ahead, or its newest event is over 30
+minutes old (clock behind or forwarder stalled). A clock that runs ahead stores events in the future, where every
+other rule's 15-minute window never looks. Replayed over the lab's history, H1 flags exactly the two VM clock
+incidents (4,198 events 13.5 hours ahead, and 409 events 12.8 hours ahead at the VM's first boot) and nothing else.
+
 ## The attack and what caught it
 
 | Step | Attacker action | ATT&CK | Detected by |
@@ -129,6 +135,10 @@ The raw logs from the attack window are in [`sample-logs/`](sample-logs/).
   The kernel log's `[UFW BLOCK]` lines pointed to a narrow allow rule. Details in [docs/windows-vm.md](docs/windows-vm.md).
 - **A rule that never fired (W3):** checking the data showed the activity was there, but only in PowerShell module
   logs, not in process-creation events. Detection coverage depends on data coverage.
+- **Events from the future:** after a restart, every VM event was stamped 13.5 hours ahead. libvirt starts Windows'
+  clock at the host's local time (India), and Windows read it as US Pacific time. Data kept arriving, so the lab
+  looked healthy while the W rules were blind. Fixed the time zone, and added health check H1 so it can't go
+  unnoticed again; replaying H1 showed the same problem had already happened at the VM's first boot.
 
 ## Run it yourself
 
@@ -170,7 +180,7 @@ dashboards but disables alerting.
 | `attacker/` | Attacker image, attack scenarios (`00` benign, `01` recon, `02` brute force, `03` post-exploitation), wordlists |
 | `forwarder/apps/soclab_fwd/` | Universal Forwarder inputs and outputs |
 | `splunk/apps/soclab/` | Splunk app: indexes, inputs, parsing (`props.conf`, `transforms.conf`), alerts, dashboard |
-| `detections/` | The 11 detections and the investigation timeline, one SPL file each |
+| `detections/` | The 11 detections, the H1 health check and the investigation timeline, one SPL file each |
 | `scripts/gen_savedsearches.py` | Builds `savedsearches.conf` from `detections/` |
 | `windows-data/fetch_datasets.sh` | Downloads the OTRF Windows datasets |
 | `windows-endpoint/`, `compose.windows-vm.yml` | Live Windows VM: setup script, forwarder inputs, and the port 9997 publish for the VM bridge |
