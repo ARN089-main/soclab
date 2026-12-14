@@ -21,7 +21,7 @@ services:
       SPLUNK_HOSTNAME: splunk
       TZ: UTC
     ports:
-      - "8000:8000"   # Web UI
+      - "127.0.0.1:8000:8000"   # Web UI, this PC only (Docker bypasses ufw, so don't publish it on all interfaces)
     volumes:
       - ./splunk/apps/soclab:/opt/splunk/etc/apps/soclab
       - ./data/windows:/data/windows:ro

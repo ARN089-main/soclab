@@ -195,7 +195,7 @@ tests on the live Windows VM.
 
 The victim server is deliberately vulnerable and the passwords in this repository are deliberately weak. They exist
 only inside throwaway containers on an isolated Docker network. The SSH server is not published to the host; only the
-Splunk web UI on port 8000 is, plus port 9997 on the VM bridge (`192.168.122.1`) when the Windows VM option is on. Don't reuse these passwords or expose the lab to the internet.
+Splunk web UI on port 8000 is (on `127.0.0.1` only), plus port 9997 on the VM bridge (`192.168.122.1`) when the Windows VM option is on. Don't reuse these passwords or expose the lab to the internet.
 
 ## Credits
 
