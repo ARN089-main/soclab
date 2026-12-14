@@ -34,6 +34,7 @@ services:
       interval: 15s
       timeout: 5s
       retries: 40
+    stop_grace_period: 2m   # a clean Splunk shutdown takes longer than Docker's default 10 s, after which it is killed
 
   web-srv-01:
     build: ./endpoint
