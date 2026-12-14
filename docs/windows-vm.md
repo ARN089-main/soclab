@@ -83,6 +83,18 @@ Windows with a local account. The VM gets an address in `192.168.122.0/24` and r
 `sysmon.exe` existed only in the component store (`C:\Windows\WinSxS`) and never reached `System32`. After Windows
 Update it installed normally.
 
+**Set Windows' time zone to the host's.** virt-install gives Windows guests `<clock offset='localtime'>`: at every
+boot the VM's hardware clock starts at the host's local time, and Windows reads it as time in its own time zone. If the
+two zones differ, the VM's clock is wrong by the difference after every boot, until Windows next syncs its time online.
+The taskbar clock still looks right, so nothing on screen shows it. Here the host was on India time (UTC+5:30) and
+Windows on US Pacific time (UTC−8), so the VM ran 13.5 hours ahead. In an Administrator PowerShell:
+
+```powershell
+Get-TimeZone                              # compare with the host's: timedatectl | grep 'Time zone'
+Set-TimeZone -Id "India Standard Time"    # the host's zone; Get-TimeZone -ListAvailable lists the IDs
+Restart-Computer
+```
+
 ## 4. Run the setup script in the VM
 
 Get the two files from `windows-endpoint/` into the VM. One way is a temporary web server on the VM bridge
@@ -117,6 +129,18 @@ index=windows sourcetype=XmlWinEventLog | stats count by host source
 You should see four sources from `WIN11-SOC`: Sysmon, Security, PowerShell Operational and Windows PowerShell.
 Within two minutes of the forwarder starting, the lab had over 10,000 events.
 
+Then check the timestamps. Over **Last 15 minutes**, with the forwarder already running, `skew_min` should be 0 or
+close to it:
+
+```
+index=windows host=WIN11-SOC _index_earliest=-15m earliest=0 latest=+2d
+| eval skew_min=round((_time-_indextime)/60) | stats count by skew_min
+```
+
+A large positive number means the VM's clock is ahead (see the time-zone step in section 3). Those events are stored
+in the future, so the W rules, which search the last 15 minutes, never see them. Events the forwarder sends late, such
+as a backlog after a restart, show up as negative numbers.
+
 No Splunkbase add-ons are needed. The forwarder sends each event as XML (`renderXml = true`), and the lab's own Splunk
 app parses it (`props.conf` stanza `[XmlWinEventLog]`, `transforms.conf` stanza `[xmlwin_data_fields]`):
 
@@ -150,6 +174,10 @@ some tests; record what was blocked and what got through.
   `firewall_backend = "iptables"`), and then UFW dropped the VM's packets to the host. The kernel log showed
   `[UFW BLOCK] IN=virbr0 ... DPT=8081`, which led to the narrow allow rule above.
 - **Built-in Sysmon was only half-installed** until Windows Update ran (see step 3).
+- **Every VM event was 13.5 hours in the future** after a restart on 2026-12-14. Data was arriving and the forwarder
+  was connected, so it looked healthy; comparing `_time` with `_indextime` showed the gap. The cause was a time-zone
+  mismatch between the host and Windows (see step 3). Setting the time zone and restarting fixed it. The 4,198
+  events stamped 2026-12-15 03:15–03:26 UTC were kept as a record of the problem.
 - **W4 was too noisy on a real machine.** The forwarder's own installer started `rundll32` three times within seconds.
   W4 used to list every LOLBin start with a `suspicious` yes/no column; it now alerts only on suspicious command
   lines, and still finds all three OTRF attacks.
