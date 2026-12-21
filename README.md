@@ -13,6 +13,8 @@ investigation found, and connected a live Windows 11 VM that streams its own Sys
   persistence, history clearing) took 36 seconds. Every hands-on step was detected. The first run missed the network scan
   and cron running the payload; I added rule L6 for the cron gap, and on a re-run it caught the payload's first
   execution.
+- Re-run on 2026-12-21 with all 6 Linux rules: L1–L5 fired 78 seconds after the break-in, and L6 fired at the next
+  scheduled run after cron first executed the payload.
 - The attacker cleared the shell history, but every command had already been forwarded to the SIEM.
 - The Windows rules found Mimikatz reading LSASS memory, an LSASS dump through `comsvcs.dll`, LOLBin downloads and
   execution (`bitsadmin`, `mshta`), and a backdoor user created over WMI, in 20,465 real Sysmon and Security events.
@@ -28,7 +30,8 @@ investigation found, and connected a live Windows 11 VM that streams its own Sys
 
 ![SOC Overview dashboard](screenshots/01-soc-overview-dashboard.jpg)
 
-**Triggered alerts:** all five Linux rules fired at the same scheduled run.
+**Triggered alerts** (re-run on 2026-12-21): L1–L5 fired at the same scheduled run, and L6 at the next one, after
+cron executed the payload.
 
 ![Triggered alerts](screenshots/02-triggered-alerts.png)
 
@@ -95,10 +98,12 @@ All time.
 into a single timeline.
 
 `SOC - H1` is a health check, not an ATT&CK detection. Every 5 minutes it looks at the events that **arrived** in the
-last 15 minutes and alerts when a machine's clock runs more than 10 minutes ahead, or its newest event is over 30
-minutes old (clock behind or forwarder stalled). A clock that runs ahead stores events in the future, where every
-other rule's 15-minute window never looks. Replayed over the lab's history, H1 flags exactly the two VM clock
-incidents (4,198 events 13.5 hours ahead, and 409 events 12.8 hours ahead at the VM's first boot) and nothing else.
+last 15 minutes and alerts when a machine's clock runs more than 10 minutes ahead, or the newest of those events is
+over 30 minutes older than its arrival (clock behind, or a forwarder still sending a backlog). A clock that runs ahead
+stores events in the future, where every other rule's 15-minute window never looks. Replayed over the lab's history,
+H1 flags exactly the two VM clock incidents (4,198 events 13.5 hours ahead, and 409 events 12.8 hours ahead at the
+VM's first boot) and nothing else. Because it only looks at events that arrived, H1 can't see a forwarder that has
+stopped sending altogether; that needs a separate check of each host's last arrival time.
 
 ## The attack and what caught it
 

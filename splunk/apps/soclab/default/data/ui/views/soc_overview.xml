@@ -1,6 +1,6 @@
 <form version="1.1" theme="dark">
   <label>SOC Overview - Home Lab</label>
-  <description>Linux SSH activity (live, via Universal Forwarder) and Windows Sysmon attack telemetry (OTRF datasets)</description>
+  <description>Linux SSH activity (live, via Universal Forwarder) and Windows Sysmon telemetry (OTRF attack datasets and the live WIN11-SOC VM)</description>
   <fieldset submitButton="false">
     <input type="time" token="t">
       <label>Linux time range</label>
