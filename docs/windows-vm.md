@@ -3,10 +3,11 @@
 Besides the recorded OTRF datasets, the lab has a live Windows 11 VM that sends its own logs to Splunk. It runs
 under KVM on the same Linux host as the Docker lab and appears in Splunk as host `WIN11-SOC`.
 
-**Status (2026-12-12):** working. Sysmon, Security and PowerShell events arrive in the `windows` index within
+**Status (2026-12-26):** working. Sysmon, Security and PowerShell events arrive in the `windows` index within
 seconds, fields and timestamps are parsed correctly, and W1–W5 run every 5 minutes against the live data. A
-clean snapshot exists. Attack tests on the VM (Atomic Red Team) are the next step, so all the W1–W5 results in
-the README still come from the OTRF recordings.
+clean snapshot exists. First live test on 2026-12-26: a local admin account created by hand fired W5
+([lab activity log](lab-activity-log.md)). Atomic Red Team tests are the next step, so the W1–W4 results in the
+README still come from the OTRF recordings.
 
 ```mermaid
 flowchart LR

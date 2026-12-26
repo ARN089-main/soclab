@@ -19,8 +19,13 @@ investigation found, and connected a live Windows 11 VM that streams its own Sys
 - The Windows rules found Mimikatz reading LSASS memory, an LSASS dump through `comsvcs.dll`, LOLBin downloads and
   execution (`bitsadmin`, `mshta`), and a backdoor user created over WMI, in 20,465 real Sysmon and Security events.
 - The investigation found 8 detection gaps, each documented with a fix. One is now closed by rule L6.
+- Two more runs on 2026-12-22 and 2026-12-26: L1–L5 fired at the first scheduled run after each break-in. After
+  the first run the backdoor stayed in place for 3.4 days: cron ran the payload 125 times, and 30-minute suppression
+  turned L6's 244 matching runs into 42 alerts ([lab activity log](docs/lab-activity-log.md)).
 - A live Windows 11 VM (KVM) sends Sysmon, Security and PowerShell logs to Splunk through its own Universal
-  Forwarder, set up by one script. Attack tests on it come next ([docs/windows-vm.md](docs/windows-vm.md)).
+  Forwarder, set up by one script. First live test (2026-12-26): a local admin account created in the VM fired W5,
+  while W1–W4 stayed quiet through days of normal use. Atomic Red Team tests come next
+  ([docs/windows-vm.md](docs/windows-vm.md)).
 
 **Incident report:** [INC-2026-001: SSH brute force leading to root-level compromise and a backdoor account](docs/incident-reports/INC-2026-001-ssh-bruteforce-backdoor.md)
 
@@ -92,7 +97,7 @@ All time.
 | W2 | LSASS dump with `comsvcs.dll` MiniDump | T1003.001 | Critical | Found `rundll32 comsvcs.dll MiniDump` |
 | W3 | Suspicious PowerShell: encoded commands, download cradles | T1059.001, T1027 | High | No results: the datasets contain no PowerShell process starts (a data gap, documented) |
 | W4 | LOLBin abuse: `bitsadmin`, `mshta`, `regsvr32`, `certutil`, `rundll32` | T1197, T1218 | High | Found a BITS download and `mshta` running an HTA from the Startup folder. Alerts only on suspicious command lines: on the live VM, normal installs run `rundll32` constantly |
-| W5 | Windows account creation / admin group change (4720, 4724, 4728, 4732) | T1136.001, T1098 | High | Found `wmic /node:` remotely creating a user `backdoor` (T1047) |
+| W5 | Windows account creation / admin group change (4720, 4724, 4728, 4732) | T1136.001, T1098 | High | Found `wmic /node:` remotely creating a user `backdoor` (T1047). Live VM: fired on a test admin account (2026-12-26) |
 
 `SOC - INVESTIGATION_timeline` is an extra saved search that puts auth, sudo, account and command events for one IP
 into a single timeline.
@@ -190,6 +195,7 @@ dashboards but disables alerting.
 | `windows-data/fetch_datasets.sh` | Downloads the OTRF Windows datasets |
 | `windows-endpoint/`, `compose.windows-vm.yml` | Live Windows VM: setup script, forwarder inputs, and the port 9997 publish for the VM bridge |
 | `docs/incident-reports/` | INC-2026-001 and a blank report template |
+| `docs/lab-activity-log.md` | Dated log of attack runs and tests in the lab, and what Splunk caught |
 | `sample-logs/` | Raw logs from the attack window |
 | `screenshots/` | The images above |
 
@@ -198,9 +204,11 @@ dashboards but disables alerting.
 - It's a simulation: one scripted attacker, one Linux host, private IPs.
 - No network sensor (Zeek or Suricata), so scans and outbound traffic are mostly invisible.
 - Command auditing through a bash trap isn't tamper-proof. Production would use `auditd` `execve` rules or an EDR.
-- The live Windows VM hasn't been attacked yet, so the W1–W5 results above come from the OTRF recordings.
+- On the live Windows VM only W5 has been tested so far, with an admin account created by hand. The W1–W4 results
+  above come from the OTRF recordings.
 - Alerts are only recorded in Splunk. There's no email, ticketing or SOAR action.
-- The command log captured a password typed on the command line, a real privacy risk of command logging.
+- The command log captured a password typed on the command line, a real privacy risk of command logging. Sysmon
+  does the same on Windows: the W5 test account's password is in its process-creation event.
 
 **Next steps:** close the remaining detection gaps from the incident report (account discovery, low-and-slow brute
 force), add Zeek for network visibility, extend W3 to PowerShell 4103/4104 logs, and run Atomic Red Team
